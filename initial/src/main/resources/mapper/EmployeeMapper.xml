@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.restservice.EmployeeMapper">
+
+  <!-- 一覧取得 -->
+  <select id="findAll" resultType="com.example.restservice.Employee">
+    SELECT id, name, department, email
+    FROM employees
+    ORDER BY id
+  </select>
+
+  <!-- 1件取得 -->
+  <select id="findById" resultType="com.example.restservice.Employee">
+    SELECT id, name, department, email
+    FROM employees
+    WHERE id = #{id}
+  </select>
+
+  <!-- 登録 -->
+  <insert id="insert" parameterType="com.example.restservice.Employee">
+    INSERT INTO employees (name, department, email)
+    VALUES (#{name}, #{department}, #{email})
+  </insert>
+
+  <!-- 削除 -->
+  <delete id="delete">
+    DELETE FROM employees
+    WHERE id = #{id}
+  </delete>
+
+  <!-- 部署名と名前で検索（@Paramを使った複数条件検索） -->
+  <select id="findByDepartmentAndName" resultType="com.example.restservice.Employee">
+    SELECT id, name, department, email
+    FROM employees
+    WHERE department = #{department}
+    AND name LIKE '%' || #{name} || '%'
+  </select>
+
+</mapper>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>社員一覧</title>
+</head>
+<body>
+
+  <h1>社員一覧</h1>
+
+  <!-- 社員一覧テーブル -->
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>名前</th>
+      <th>部署</th>
+      <th>メール</th>
+    </tr>
+    <!-- th:each でListをループ -->
+    <tr th:each="employee : ${employees}">
+      <td th:text="${employee.id}"></td>
+      <td th:text="${employee.name}"></td>
+      <td th:text="${employee.department}"></td>
+      <td th:text="${employee.email}"></td>
+    </tr>
+  </table>
+
+  <hr>
+
+  <!-- 部署ごとの人数（Mapを表示） -->
+  <h2>部署ごとの人数</h2>
+  <ul>
+    <li th:each="entry : ${countByDepartment}">
+      <span th:text="${entry.key}"></span>：
+      <span th:text="${entry.value}"></span>人
+    </li>
+  </ul>
+
+  <hr>
+
+  <!-- 部署ごとにグループ化した社員（MapとListを表示） -->
+  <h2>部署ごとの社員</h2>
+  <div th:each="entry : ${groupByDepartment}">
+    <h3 th:text="${entry.key}"></h3>
+    <ul>
+      <li th:each="employee : ${entry.value}"
+          th:text="${employee.name}">
+      </li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <!-- 部署と名前で検索 -->
+  <h2>検索</h2>
+  <form action="/employees/search" method="get">
+    <label>部署：<input type="text" name="department"></label>
+    <label>名前：<input type="text" name="name"></label>
+    <button type="submit">検索</button>
+  </form>
+
+  <hr>
+
+  <!-- 営業部の社員（Streamのfilterの結果） -->
+  <h2>営業部の社員</h2>
+  <ul>
+    <li th:each="employee : ${salesEmployees}"
+        th:text="${employee.name}">
+    </li>
+  </ul>
+
+  <hr>
+
+  <!-- IDと名前のMap -->
+  <h2>IDと名前の一覧</h2>
+  <ul>
+    <li th:each="entry : ${idNameMap}">
+      ID：<span th:text="${entry.key}"></span>
+      　名前：<span th:text="${entry.value}"></span>
+    </li>
+  </ul>
+
+</body>
+</html>
