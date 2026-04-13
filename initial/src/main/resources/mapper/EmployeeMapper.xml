@@ -39,4 +39,10 @@
     AND name LIKE '%' || #{name} || '%'
   </select>
 
+  <select id="findByEmail" resultType="com.example.restservice.Employee">
+  SELECT id, name, department, email
+  FROM employees
+  WHERE email = #{email}
+  </select>
+
 </mapper>

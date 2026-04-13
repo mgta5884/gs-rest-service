@@ -13,6 +13,9 @@ public interface EmployeeMapper {
     // 1件取得
     Employee findById(int id);
 
+    // メール取得
+    Employee findByEmail(String email);
+
     // 登録
     void insert(Employee employee);
 

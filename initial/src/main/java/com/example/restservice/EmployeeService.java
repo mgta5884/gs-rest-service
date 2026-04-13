@@ -70,4 +70,36 @@ public class EmployeeService {
                     Employee::getName)
                 );
     }
+
+    public void printAllNames() {
+        List<Employee> employees = employeeMapper.findAll();
+        for(Employee e: employees) {
+            System.out.println(e.getName());
+        }
+    }
+
+    public void printAllNames1() {
+        List<Employee> employees = employeeMapper.findAll();
+        for(int i = 0; i < employees.size(); i++) {
+            System.out.println(employees.get(i).getName());
+        }
+    }
+
+    public void printCountByDepartment() {
+        List<Employee> employees = employeeMapper.findAll();
+        Map<String, Integer> countMap = new HashMap<>();
+
+        for(Employee e : employees) {
+            String dept = e.getDepartment();
+            if(countMap.containsKey(dept)) {
+                countMap.put(dept, countMap.get(dept) + 1);
+            } else {
+                countMap.put(dept, 1);
+            }
+        }
+
+        for(Map.Entry<String, Integer> entry : countMap.entrySet()) {
+            System.out.println(entry.getKey() + ":" + entry.getValue() + "人");
+        }
+    }
 }
